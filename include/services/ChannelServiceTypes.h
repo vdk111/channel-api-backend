@@ -1,35 +1,36 @@
-
 #ifndef CHANNEL_SERVICE_TYPES_H
 #define CHANNEL_SERVICE_TYPES_H
 
-// Include Drogon HTTP request and response types.
+// Include Drogon's HTTP request and response declarations.
 #include <drogon/drogon.h>
 
-// Include fixed-width integer types such as uint32_t.
+// Include fixed-width integer types.
 #include <cstdint>
 
-// Include the function wrapper used for callbacks.
+// Include the standard function wrapper.
 #include <functional>
 
-// Store validated channel information.
+// Include string support.
+#include <string>
+
+// Structure containing validated channel information.
 struct ChannelData
 {
-    // Unique channel ID.
+    // Unique ID of the channel.
     uint32_t channelId;
 
-    // Human-readable channel name.
+    // Name of the channel.
     std::string channelName;
 
-    // Channel type, currently 0 or 1.
+    // Type of the channel.
     uint32_t channelType;
 
-    // Channel status, currently 0 or 1.
+    // Current status of the channel.
     uint32_t status;
 };
 
-// Define the callback used to return an HTTP response.
+// Callback used to return an HTTP response.
 using HttpResponseCallback =
     std::function<void(const drogon::HttpResponsePtr &)>;
 
 #endif // CHANNEL_SERVICE_TYPES_H
-

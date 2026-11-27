@@ -1,7 +1,8 @@
-CMakeFiles/channel_backup.dir/src/services/ChannelService.cpp.o: \
- /home/vinayak/workspace/project/channel-github-upload/src/services/ChannelService.cpp \
+CMakeFiles/channel_backup1.dir/src/services/ChannelQueryService.cpp.o: \
+ /home/vinayak/workspace/project/channel_backup1/src/services/ChannelQueryService.cpp \
  /usr/include/stdc-predef.h \
- /home/vinayak/workspace/project/channel-github-upload/include/services/ChannelService.h \
+ /home/vinayak/workspace/project/channel_backup1/include/services/ChannelQueryService.h \
+ /home/vinayak/workspace/project/channel_backup1/include/services/ChannelServiceTypes.h \
  /home/vinayak/workspace/drogon-pg-install/include/drogon/drogon.h \
  /home/vinayak/workspace/drogon-pg-install/include/trantor/net/EventLoop.h \
  /home/vinayak/workspace/drogon-pg-install/include/trantor/utils/NonCopyable.h \

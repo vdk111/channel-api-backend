@@ -1,13 +1,12 @@
-
 #ifndef CHANNEL_COMMAND_SERVICE_H
 #define CHANNEL_COMMAND_SERVICE_H
 
-// Include shared channel data and callback declarations.
+// Include the shared channel data structure.
 #include "services/ChannelServiceTypes.h"
 
-// Insert channel information into PostgreSQL asynchronously.
+// Insert channel data and its Outbox event into the Write database.
 void insertChannelInfoAsync(
-    // The validated channel information to insert.
+    // Validated channel information received from the controller.
     ChannelData data,
 
     // Callback used to send the HTTP response.
@@ -15,4 +14,3 @@ void insertChannelInfoAsync(
 );
 
 #endif // CHANNEL_COMMAND_SERVICE_H
-

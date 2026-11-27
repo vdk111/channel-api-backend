@@ -1,13 +1,15 @@
-channel_backup: \
+channel_backup1: \
   /lib/../lib64/crt1.o \
   /lib/../lib64/crti.o \
   /opt/rh/gcc-toolset-14/root/usr/lib/gcc/x86_64-redhat-linux/14/crtbegin.o \
-  CMakeFiles/channel_backup.dir/src/main.cpp.o \
-  CMakeFiles/channel_backup.dir/src/controllers/ChannelController.cpp.o \
-  CMakeFiles/channel_backup.dir/src/services/ChannelService.cpp.o \
+  CMakeFiles/channel_backup1.dir/src/main.cpp.o \
+  CMakeFiles/channel_backup1.dir/src/controllers/ChannelController.cpp.o \
+  CMakeFiles/channel_backup1.dir/src/services/ChannelCommandService.cpp.o \
+  CMakeFiles/channel_backup1.dir/src/services/ChannelQueryService.cpp.o \
+  CMakeFiles/channel_backup1.dir/src/workers/OutboxWorker.cpp.o \
   /home/vinayak/workspace/drogon-pg-install/lib64/libdrogon.a \
-  /home/vinayak/workspace/project/channel-github-upload/third_party/onnet_json_parser/lib/libonnet_json_parser.a \
-  /home/vinayak/workspace/drogon-pg-install/lib64/libtrantor.a \
+  /home/vinayak/workspace/project/channel_backup1/third_party/onnet_json_parser/lib/libonnet_json_parser.a \
+  /usr/local/lib64/libtrantor.a \
   /usr/lib64/libssl.so \
   /usr/lib64/libcrypto.so \
   /lib/../lib64/libpthread.a \
@@ -70,17 +72,21 @@ channel_backup: \
 
 /opt/rh/gcc-toolset-14/root/usr/lib/gcc/x86_64-redhat-linux/14/crtbegin.o:
 
-CMakeFiles/channel_backup.dir/src/main.cpp.o:
+CMakeFiles/channel_backup1.dir/src/main.cpp.o:
 
-CMakeFiles/channel_backup.dir/src/controllers/ChannelController.cpp.o:
+CMakeFiles/channel_backup1.dir/src/controllers/ChannelController.cpp.o:
 
-CMakeFiles/channel_backup.dir/src/services/ChannelService.cpp.o:
+CMakeFiles/channel_backup1.dir/src/services/ChannelCommandService.cpp.o:
+
+CMakeFiles/channel_backup1.dir/src/services/ChannelQueryService.cpp.o:
+
+CMakeFiles/channel_backup1.dir/src/workers/OutboxWorker.cpp.o:
 
 /home/vinayak/workspace/drogon-pg-install/lib64/libdrogon.a:
 
-/home/vinayak/workspace/project/channel-github-upload/third_party/onnet_json_parser/lib/libonnet_json_parser.a:
+/home/vinayak/workspace/project/channel_backup1/third_party/onnet_json_parser/lib/libonnet_json_parser.a:
 
-/home/vinayak/workspace/drogon-pg-install/lib64/libtrantor.a:
+/usr/local/lib64/libtrantor.a:
 
 /usr/lib64/libssl.so:
 

@@ -17,11 +17,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Drogon/FindUUID.cmake"
   "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Drogon/Findpg.cmake"
   "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Drogon/ParseAndAddDrogonTests.cmake"
-  "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Trantor/TrantorConfig.cmake"
-  "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Trantor/TrantorConfigVersion.cmake"
-  "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Trantor/TrantorTargets-release.cmake"
-  "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Trantor/TrantorTargets.cmake"
-  "/home/vinayak/workspace/project/channel-github-upload/CMakeLists.txt"
+  "/home/vinayak/workspace/project/channel_backup1/CMakeLists.txt"
   "CMakeFiles/3.31.8/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.31.8/CMakeSystem.cmake"
   "/usr/lib64/cmake/jsoncpp/jsoncpp-namespaced-targets.cmake"
@@ -29,6 +25,10 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/usr/lib64/cmake/jsoncpp/jsoncpp-targets.cmake"
   "/usr/lib64/cmake/jsoncpp/jsoncppConfig.cmake"
   "/usr/lib64/cmake/jsoncpp/jsoncppConfigVersion.cmake"
+  "/usr/local/lib64/cmake/Trantor/TrantorConfig.cmake"
+  "/usr/local/lib64/cmake/Trantor/TrantorConfigVersion.cmake"
+  "/usr/local/lib64/cmake/Trantor/TrantorTargets-noconfig.cmake"
+  "/usr/local/lib64/cmake/Trantor/TrantorTargets.cmake"
   "/usr/share/cmake/Modules/CMakeCXXInformation.cmake"
   "/usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake"
   "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
@@ -82,5 +82,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
-  "CMakeFiles/channel_backup.dir/DependInfo.cmake"
+  "CMakeFiles/channel_backup1.dir/DependInfo.cmake"
   )

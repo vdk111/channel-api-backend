@@ -1,143 +1,319 @@
-# Require CMake version 3.20 or newer.
-cmake_minimum_required(VERSION 3.20)
+// Include the Drogon framework.
+#include <drogon/drogon.h>
 
-# Define the project name and enable C++.
-project(channel_backup LANGUAGES CXX)
+// Include the channel controller.
+#include "controllers/ChannelController.h"
 
-# Use C++23 for OnnetJsonParser.
-set(CMAKE_CXX_STANDARD 23)
+// Include the Outbox worker.
+#include "workers/OutboxWorker.h"
 
-# Require the selected C++ standard.
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+// Include environment-variable support.
+#include <cstdlib>
 
-# Disable compiler-specific C++ extensions.
-set(CMAKE_CXX_EXTENSIONS OFF)
+// Include file-reading support.
+#include <fstream>
 
-# Find the existing Drogon installation.
-set(Drogon_DIR
-    "/home/vinayak/workspace/drogon-pg-install/lib64/cmake/Drogon"
-    CACHE PATH "Drogon package directory" FORCE
-)
+// Include memory management.
+#include <memory>
 
-# Load the Drogon CMake package.
-find_package(Drogon CONFIG REQUIRED)
+// Include string-stream support.
+#include <sstream>
 
-# Find threading support.
-find_package(Threads REQUIRED)
+// Include string support.
+#include <string>
 
-# Define the custom parser directory.
-set(ONNET_JSON_ROOT
-    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/onnet_json_parser"
-)
+// Include move support.
+#include <utility>
 
-# Define the parser include directory.
-set(ONNET_JSON_INCLUDE_DIR
-    "${ONNET_JSON_ROOT}/include"
-)
+// Read a documentation file from the configured documentation directory.
+std::string readDocumentationFile(const std::string &fileName)
+{
+    // Construct the complete file path.
+    const std::string filePath =
+        std::string(OPENAPI_DOCS_DIR) + "/" + fileName;
 
-# Define the Glaze include directory.
-set(GLAZE_INCLUDE_DIR
-    "${ONNET_JSON_ROOT}/include/source/glaze/include"
-)
+    // Open the file in binary read mode.
+    std::ifstream file(filePath, std::ios::in | std::ios::binary);
 
-# Define the parser static library.
-set(ONNET_JSON_LIBRARY
-    "${ONNET_JSON_ROOT}/lib/libonnet_json_parser.a"
-)
+    // Return an empty string if the file cannot be opened.
+    if (!file.is_open())
+    {
+        LOG_ERROR << "Unable to open documentation file: " << filePath;
+        return {};
+    }
 
-# Define the schema directory.
-set(CHANNEL_SCHEMA_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/config/schema"
-)
+    // Create a stream to hold the file content.
+    std::ostringstream content;
 
-# Define the Swagger documentation directory.
-set(OPENAPI_DOCS_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/docs"
-)
+    // Copy the complete file into the stream.
+    content << file.rdbuf();
 
-# Check that the parser header exists.
-if(NOT EXISTS "${ONNET_JSON_INCLUDE_DIR}/onnet/json/json_parser.hpp")
-    message(FATAL_ERROR
-        "OnnetJsonParser header not found"
-    )
-endif()
+    // Return the file content.
+    return content.str();
+}
 
-# Check that the Glaze header exists.
-if(NOT EXISTS "${GLAZE_INCLUDE_DIR}/glaze/glaze.hpp")
-    message(FATAL_ERROR
-        "Glaze header not found"
-    )
-endif()
+// Create an HTTP response for a documentation file.
+drogon::HttpResponsePtr createDocumentationResponse(
+    const std::string &fileName,
+    const std::string &contentType)
+{
+    // Read the requested documentation file.
+    const std::string content = readDocumentationFile(fileName);
 
-# Check that the parser library exists.
-if(NOT EXISTS "${ONNET_JSON_LIBRARY}")
-    message(FATAL_ERROR
-        "OnnetJsonParser library not found"
-    )
-endif()
+    // Return 404 if the file is missing or empty.
+    if (content.empty())
+    {
+        auto response = drogon::HttpResponse::newHttpResponse();
+        response->setStatusCode(drogon::k404NotFound);
+        response->setContentTypeCode(drogon::CT_TEXT_PLAIN);
+        response->setBody("Documentation file not found.");
+        return response;
+    }
 
-# Check that the schema directory exists.
-if(NOT IS_DIRECTORY "${CHANNEL_SCHEMA_DIR}")
-    message(FATAL_ERROR
-        "Schema directory not found"
-    )
-endif()
+    // Create a successful response.
+    auto response = drogon::HttpResponse::newHttpResponse();
 
-# Check that the Swagger documentation directory exists.
-if(NOT IS_DIRECTORY "${OPENAPI_DOCS_DIR}")
-    message(FATAL_ERROR
-        "Swagger documentation directory not found"
-    )
-endif()
+    // Set the documentation content type.
+    response->setContentTypeString(contentType);
 
-# Build the backend executable.
-add_executable(channel_backup
-    src/main.cpp
-    src/controllers/ChannelController.cpp
-    src/services/ChannelService.cpp
-)
+    // Attach the documentation content.
+    response->setBody(content);
 
-# Add project and third-party include directories.
-target_include_directories(channel_backup PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/include"
-    "${ONNET_JSON_INCLUDE_DIR}"
-    "${GLAZE_INCLUDE_DIR}"
-)
+    // Return the response.
+    return response;
+}
 
-# Make the schema directory available to C++.
-target_compile_definitions(channel_backup PRIVATE
-    CHANNEL_SCHEMA_DIR="${CHANNEL_SCHEMA_DIR}"
-)
+// Read an environment variable or return a default value.
+std::string environmentValue(
+    const char *name,
+    const char *fallback)
+{
+    // Read the environment variable.
+    const char *value = std::getenv(name);
 
-# Make the Swagger documentation directory available to C++.
-target_compile_definitions(channel_backup PRIVATE
-    OPENAPI_DOCS_DIR="${OPENAPI_DOCS_DIR}"
-)
+    // Use the environment value when it exists and is not empty.
+    if (value != nullptr && value[0] != '\0')
+    {
+        return std::string(value);
+    }
 
-# Link Drogon, OnnetJsonParser, and threading support.
-target_link_libraries(channel_backup PRIVATE
-    Drogon::Drogon
-    "${ONNET_JSON_LIBRARY}"
-    Threads::Threads
-)
+    // Otherwise, use the supplied default.
+    return std::string(fallback);
+}
 
-# Enable common compiler warnings.
-target_compile_options(channel_backup PRIVATE
-    -Wall
-    -Wextra
-)
+// Start the backend application.
+int main()
+{
+    // Get the global Drogon application instance.
+    auto &app = drogon::app();
 
-# Display the configured parser header path.
-message(STATUS "OnnetJsonParser headers: ${ONNET_JSON_INCLUDE_DIR}")
+    // Configure the application log directory.
+    app.setLogPath(
+        "/home/vinayak/workspace/project/channel_backup1/logs",
+        "channel_backup1"
+    );
 
-# Display the configured Glaze header path.
-message(STATUS "Glaze headers: ${GLAZE_INCLUDE_DIR}")
+    // Enable debug-level application logging.
+    app.setLogLevel(trantor::Logger::kDebug);
 
-# Display the configured parser library path.
-message(STATUS "OnnetJsonParser library: ${ONNET_JSON_LIBRARY}")
+    // Use local time in log timestamps.
+    app.setLogLocalTime(true);
 
-# Display the configured schema directory.
-message(STATUS "Schema directory: ${CHANNEL_SCHEMA_DIR}")
+    // Log application startup.
+    LOG_INFO << "Channel Backup 1 application is starting";
 
-# Display the configured Swagger documentation directory.
-message(STATUS "Swagger documentation: ${OPENAPI_DOCS_DIR}")
+    // Configure the Write PostgreSQL connection.
+    app.createDbClient(
+        "postgresql",
+        environmentValue("CHANNEL_WRITE_DB_HOST", "127.0.0.1"),
+        std::stoi(environmentValue("CHANNEL_WRITE_DB_PORT", "5432")),
+        environmentValue("CHANNEL_WRITE_DB_NAME", "channel_write_db"),
+        environmentValue("CHANNEL_WRITE_DB_USER", "app_user"),
+        environmentValue("CHANNEL_WRITE_DB_PASSWORD", ""),
+        4,
+        "",
+        "write_db",
+        false,
+        "",
+        5.0,
+        false
+    );
+
+    // Configure the Read PostgreSQL connection.
+    app.createDbClient(
+        "postgresql",
+        environmentValue("CHANNEL_READ_DB_HOST", "127.0.0.1"),
+        std::stoi(environmentValue("CHANNEL_READ_DB_PORT", "5432")),
+        environmentValue("CHANNEL_READ_DB_NAME", "channel_read_db"),
+        environmentValue("CHANNEL_READ_DB_USER", "app_user"),
+        environmentValue("CHANNEL_READ_DB_PASSWORD", ""),
+        4,
+        "",
+        "read_db",
+        false,
+        "",
+        5.0,
+        false
+    );
+
+    // Configure the Redis client.
+    app.createRedisClient(
+        environmentValue("CHANNEL_REDIS_HOST", "127.0.0.1"),
+        std::stoi(environmentValue("CHANNEL_REDIS_PORT", "6379")),
+        "default",
+        environmentValue("CHANNEL_REDIS_PASSWORD", ""),
+        4,
+        false,
+        5.0
+    );
+
+    // Log successful client configuration.
+    LOG_INFO << "Write DB, Read DB and Redis clients configured";
+
+    // Load the OnnetJsonParser schemas before accepting requests.
+    try
+    {
+        // Initialize the API validation schemas.
+        initializeChannelSchemas();
+    }
+    catch (const std::exception &error)
+    {
+        // Log the schema initialization error.
+        LOG_ERROR << "Schema initialization failed: " << error.what();
+
+        // Stop application startup.
+        return 1;
+    }
+
+    // Create one shared controller instance.
+    auto controller = std::make_shared<ChannelController>();
+
+    // Register POST /createChannelInfo.
+    app.registerHandler(
+        "/createChannelInfo",
+        [controller](
+            const drogon::HttpRequestPtr &request,
+            std::function<void(const drogon::HttpResponsePtr &)> &&callback)
+        {
+            // Forward the request to the controller.
+            controller->createChannelInfo(
+                request,
+                std::move(callback)
+            );
+        },
+        {drogon::Post}
+    );
+
+    // Register GET /channels?id=101.
+    app.registerHandler(
+        "/channels",
+        [controller](
+            const drogon::HttpRequestPtr &request,
+            std::function<void(const drogon::HttpResponsePtr &)> &&callback)
+        {
+            // Forward the request to the controller.
+            controller->getChannelById(
+                request,
+                std::move(callback)
+            );
+        },
+        {drogon::Get}
+    );
+
+    // Register GET /channels/101.
+    app.registerHandler(
+        "/channels/{1}",
+        [controller](
+            const drogon::HttpRequestPtr &request,
+            std::function<void(const drogon::HttpResponsePtr &)> &&callback,
+            const std::string &channelIdText)
+        {
+            // Forward the request and path ID to the controller.
+            controller->getChannelByPathId(
+                request,
+                std::move(callback),
+                channelIdText
+            );
+        },
+        {drogon::Get}
+    );
+
+    // Register GET /docs for Swagger UI.
+    app.registerHandler(
+        "/docs",
+        [](
+            const drogon::HttpRequestPtr &request,
+            std::function<void(const drogon::HttpResponsePtr &)> &&callback)
+        {
+            // The request object is not needed for this endpoint.
+            (void)request;
+
+            // Read the Swagger HTML file.
+            auto response = createDocumentationResponse(
+                "index.html",
+                "text/html; charset=utf-8"
+            );
+
+            // Send the HTML response.
+            callback(response);
+        },
+        {drogon::Get}
+    );
+
+    // Register GET /openapi.yaml.
+    app.registerHandler(
+        "/openapi.yaml",
+        [](
+            const drogon::HttpRequestPtr &request,
+            std::function<void(const drogon::HttpResponsePtr &)> &&callback)
+        {
+            // The request object is not needed for this endpoint.
+            (void)request;
+
+            // Read the OpenAPI YAML file.
+            auto response = createDocumentationResponse(
+                "openapi.yaml",
+                "application/yaml; charset=utf-8"
+            );
+
+            // Send the YAML response.
+            callback(response);
+        },
+        {drogon::Get}
+    );
+
+   // Create the Outbox worker.
+OutboxWorker outboxWorker;
+
+// Register a callback that runs after Drogon starts its event loop.
+// The worker can safely access database and Redis clients at this point.
+app.registerBeginningAdvice([&outboxWorker]()
+{
+    // Start the background worker after Drogon has started.
+    outboxWorker.start();
+});
+
+// Listen for incoming HTTP requests on port 8074.
+app.addListener("0.0.0.0", 8074);
+    // Configure four Drogon HTTP worker threads.
+    app.setThreadNum(4);
+
+    // Log the registered routes.
+    LOG_INFO << "POST /createChannelInfo registered";
+    LOG_INFO << "GET /channels registered";
+    LOG_INFO << "GET /channels/{1} registered";
+    LOG_INFO << "GET /docs registered";
+    LOG_INFO << "GET /openapi.yaml registered";
+
+    // Log that the server is ready to run.
+    LOG_INFO << "Application configuration completed";
+
+    // Start the HTTP server.
+    app.run();
+
+    // Stop the Outbox worker after the server stops.
+    outboxWorker.stop();
+
+    // Return success.
+    return 0;
+}

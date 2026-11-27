@@ -16,7 +16,7 @@ info:
 
 # Base address of the running backend.
 servers:
-  - url: http://127.0.0.1:8075
+  - url: http://127.0.0.1:8074
     description: Local Channel Backup server
 
 # API endpoint definitions.
@@ -247,4 +247,3 @@ components:
         status:
           type: integer
           example: 1
-

@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/vinayak/workspace/project/channel-github-upload
+CMAKE_SOURCE_DIR = /home/vinayak/workspace/project/channel_backup1
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/vinayak/workspace/project/channel-github-upload/build-gcc14
+CMAKE_BINARY_DIR = /home/vinayak/workspace/project/channel_backup1/build-gcc14
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vinayak/workspace/project/channel-github-upload/build-gcc14/CMakeFiles /home/vinayak/workspace/project/channel-github-upload/build-gcc14//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vinayak/workspace/project/channel_backup1/build-gcc14/CMakeFiles /home/vinayak/workspace/project/channel_backup1/build-gcc14//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vinayak/workspace/project/channel-github-upload/build-gcc14/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vinayak/workspace/project/channel_backup1/build-gcc14/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -117,24 +117,24 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named channel_backup
+# Target rules for targets named channel_backup1
 
 # Build rule for target.
-channel_backup: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 channel_backup
-.PHONY : channel_backup
+channel_backup1: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 channel_backup1
+.PHONY : channel_backup1
 
 # fast build rule for target.
-channel_backup/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/build
-.PHONY : channel_backup/fast
+channel_backup1/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/build
+.PHONY : channel_backup1/fast
 
 src/controllers/ChannelController.o: src/controllers/ChannelController.cpp.o
 .PHONY : src/controllers/ChannelController.o
 
 # target to build an object file
 src/controllers/ChannelController.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/controllers/ChannelController.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/controllers/ChannelController.cpp.o
 .PHONY : src/controllers/ChannelController.cpp.o
 
 src/controllers/ChannelController.i: src/controllers/ChannelController.cpp.i
@@ -142,7 +142,7 @@ src/controllers/ChannelController.i: src/controllers/ChannelController.cpp.i
 
 # target to preprocess a source file
 src/controllers/ChannelController.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/controllers/ChannelController.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/controllers/ChannelController.cpp.i
 .PHONY : src/controllers/ChannelController.cpp.i
 
 src/controllers/ChannelController.s: src/controllers/ChannelController.cpp.s
@@ -150,7 +150,7 @@ src/controllers/ChannelController.s: src/controllers/ChannelController.cpp.s
 
 # target to generate assembly for a file
 src/controllers/ChannelController.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/controllers/ChannelController.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/controllers/ChannelController.cpp.s
 .PHONY : src/controllers/ChannelController.cpp.s
 
 src/main.o: src/main.cpp.o
@@ -158,7 +158,7 @@ src/main.o: src/main.cpp.o
 
 # target to build an object file
 src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/main.cpp.o
 .PHONY : src/main.cpp.o
 
 src/main.i: src/main.cpp.i
@@ -166,7 +166,7 @@ src/main.i: src/main.cpp.i
 
 # target to preprocess a source file
 src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/main.cpp.i
 .PHONY : src/main.cpp.i
 
 src/main.s: src/main.cpp.s
@@ -174,7 +174,7 @@ src/main.s: src/main.cpp.s
 
 # target to generate assembly for a file
 src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
 src/services/ChannelCommandService.o: src/services/ChannelCommandService.cpp.o
@@ -182,7 +182,7 @@ src/services/ChannelCommandService.o: src/services/ChannelCommandService.cpp.o
 
 # target to build an object file
 src/services/ChannelCommandService.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/services/ChannelCommandService.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/services/ChannelCommandService.cpp.o
 .PHONY : src/services/ChannelCommandService.cpp.o
 
 src/services/ChannelCommandService.i: src/services/ChannelCommandService.cpp.i
@@ -190,7 +190,7 @@ src/services/ChannelCommandService.i: src/services/ChannelCommandService.cpp.i
 
 # target to preprocess a source file
 src/services/ChannelCommandService.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/services/ChannelCommandService.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/services/ChannelCommandService.cpp.i
 .PHONY : src/services/ChannelCommandService.cpp.i
 
 src/services/ChannelCommandService.s: src/services/ChannelCommandService.cpp.s
@@ -198,7 +198,7 @@ src/services/ChannelCommandService.s: src/services/ChannelCommandService.cpp.s
 
 # target to generate assembly for a file
 src/services/ChannelCommandService.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/services/ChannelCommandService.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/services/ChannelCommandService.cpp.s
 .PHONY : src/services/ChannelCommandService.cpp.s
 
 src/services/ChannelQueryService.o: src/services/ChannelQueryService.cpp.o
@@ -206,7 +206,7 @@ src/services/ChannelQueryService.o: src/services/ChannelQueryService.cpp.o
 
 # target to build an object file
 src/services/ChannelQueryService.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/services/ChannelQueryService.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/services/ChannelQueryService.cpp.o
 .PHONY : src/services/ChannelQueryService.cpp.o
 
 src/services/ChannelQueryService.i: src/services/ChannelQueryService.cpp.i
@@ -214,7 +214,7 @@ src/services/ChannelQueryService.i: src/services/ChannelQueryService.cpp.i
 
 # target to preprocess a source file
 src/services/ChannelQueryService.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/services/ChannelQueryService.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/services/ChannelQueryService.cpp.i
 .PHONY : src/services/ChannelQueryService.cpp.i
 
 src/services/ChannelQueryService.s: src/services/ChannelQueryService.cpp.s
@@ -222,8 +222,32 @@ src/services/ChannelQueryService.s: src/services/ChannelQueryService.cpp.s
 
 # target to generate assembly for a file
 src/services/ChannelQueryService.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup.dir/build.make CMakeFiles/channel_backup.dir/src/services/ChannelQueryService.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/services/ChannelQueryService.cpp.s
 .PHONY : src/services/ChannelQueryService.cpp.s
+
+src/workers/OutboxWorker.o: src/workers/OutboxWorker.cpp.o
+.PHONY : src/workers/OutboxWorker.o
+
+# target to build an object file
+src/workers/OutboxWorker.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/workers/OutboxWorker.cpp.o
+.PHONY : src/workers/OutboxWorker.cpp.o
+
+src/workers/OutboxWorker.i: src/workers/OutboxWorker.cpp.i
+.PHONY : src/workers/OutboxWorker.i
+
+# target to preprocess a source file
+src/workers/OutboxWorker.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/workers/OutboxWorker.cpp.i
+.PHONY : src/workers/OutboxWorker.cpp.i
+
+src/workers/OutboxWorker.s: src/workers/OutboxWorker.cpp.s
+.PHONY : src/workers/OutboxWorker.s
+
+# target to generate assembly for a file
+src/workers/OutboxWorker.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/channel_backup1.dir/build.make CMakeFiles/channel_backup1.dir/src/workers/OutboxWorker.cpp.s
+.PHONY : src/workers/OutboxWorker.cpp.s
 
 # Help Target
 help:
@@ -233,7 +257,7 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... channel_backup"
+	@echo "... channel_backup1"
 	@echo "... src/controllers/ChannelController.o"
 	@echo "... src/controllers/ChannelController.i"
 	@echo "... src/controllers/ChannelController.s"
@@ -246,6 +270,9 @@ help:
 	@echo "... src/services/ChannelQueryService.o"
 	@echo "... src/services/ChannelQueryService.i"
 	@echo "... src/services/ChannelQueryService.s"
+	@echo "... src/workers/OutboxWorker.o"
+	@echo "... src/workers/OutboxWorker.i"
+	@echo "... src/workers/OutboxWorker.s"
 .PHONY : help
 
 
